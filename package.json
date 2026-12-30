@@ -1,0 +1,54 @@
+{
+  "name": "learnhub",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n data,web \"npm run db\" \"npm run web\"",
+    "dev:jdbc": "concurrently -k -n data,web \"npm run db -- --jdbc\" \"npm run web\"",
+    "db": "node --env-file-if-exists=.env database/server.mjs",
+    "web": "vite",
+    "service": "node --env-file-if-exists=.env scripts/service.mjs",
+    "check": "tsc -p frontend/tsconfig.json --noEmit",
+    "build": "npm run check && vite build",
+    "preview": "vite preview",
+    "test": "node --test database/test.mjs database/management.test.mjs",
+    "test:jdbc": "node scripts/check-jdbc.mjs",
+    "test:crud": "node scripts/check-crud.mjs",
+    "test:jpa": "node scripts/check-jpa.mjs"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.3.16",
+    "@electric-sql/pglite-socket": "0.0.22",
+    "@fontsource/be-vietnam-pro": "^5.2.5",
+    "@fontsource/source-serif-4": "^5.2.5",
+    "@radix-ui/react-dialog": "^1.1.14",
+    "@radix-ui/react-slot": "^1.2.3",
+    "axios": "^1.13.2",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.562.0",
+    "pg": "^8.16.3",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1",
+    "react-hook-form": "^7.68.0",
+    "react-router-dom": "^7.10.1",
+    "recharts": "^3.5.1",
+    "tailwind-merge": "^3.4.0",
+    "zustand": "^5.0.9"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.18",
+    "@types/node": "^24.10.2",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.2",
+    "concurrently": "^9.2.1",
+    "tailwindcss": "^4.1.18",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.7"
+  }
+}

@@ -1,0 +1,85 @@
+# IntelliJ IDEA HTTP Client. Chạy từ trên xuống với course-service --local.
+# Đổi 8083 thành 8080 nếu đã mở Gateway.
+@base = http://127.0.0.1:8083/api/courses
+
+### 1. Đọc dữ liệu mẫu. Giảng viên có UUID riêng theo mỗi lần khởi tạo database.
+GET {{base}}/react
+
+> {%
+  client.assert(response.status === 200, "Cần dữ liệu mẫu react");
+  client.global.set("teacherId", response.body.instructorId);
+  client.global.set("topicId", String(response.body.topicId));
+  client.global.set("draftId", "demo-" + Date.now());
+%}
+
+### 2. Tạo khóa học nháp, nhận 201
+POST {{base}}
+Content-Type: application/json
+
+{
+  "id": "{{draftId}}",
+  "instructorId": "{{teacherId}}",
+  "topicId": {{topicId}},
+  "title": "Nhập môn Kafka",
+  "coverUrl": "/images/react.webp",
+  "level": "Cơ bản",
+  "listPrice": 300000,
+  "price": 250000
+}
+
+> {%
+  client.assert(response.status === 201 && response.body.status === "DRAFT", "Không tạo được bản nháp");
+  client.global.set("createdId", response.body.id);
+%}
+
+### 3. Tìm bản nháp theo tên
+GET {{base}}?q=Kafka&status=DRAFT&page=0&size=10
+
+### 4. Cập nhật giá
+PUT {{base}}/{{createdId}}
+Content-Type: application/json
+
+{
+  "id": "{{createdId}}",
+  "instructorId": "{{teacherId}}",
+  "topicId": {{topicId}},
+  "title": "Nhập môn Kafka",
+  "coverUrl": "/images/react.webp",
+  "level": "Cơ bản",
+  "listPrice": 300000,
+  "price": 199000
+}
+
+### 5. Đọc lại giá đã lưu
+GET {{base}}/{{createdId}}
+
+> {%
+  client.assert(response.body.price === 199000, "Giá chưa cập nhật");
+%}
+
+### 6. Thêm chương cho khóa học mới
+POST {{base}}/sections
+Content-Type: application/json
+
+{
+  "courseId": "{{createdId}}",
+  "title": "Giới thiệu",
+  "position": 1
+}
+
+### 7. Đọc chương theo mã khóa học
+GET {{base}}/sections?courseId={{createdId}}
+
+### 8. Xóa bản nháp vừa tạo cùng chương thử nghiệm
+DELETE {{base}}/{{createdId}}
+
+> {%
+  client.assert(response.status === 204, "Chưa xóa được bản nháp");
+%}
+
+### 9. Xác nhận đã xóa, nhận 404
+GET {{base}}/{{createdId}}
+
+> {%
+  client.assert(response.status === 404, "Bản nháp vẫn còn");
+%}

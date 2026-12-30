@@ -1,0 +1,29 @@
+server:
+  address: 127.0.0.1
+  port: 8086
+
+spring:
+  application:
+    name: payment-service
+
+---
+spring:
+  config.activate.on-profile: "!postgres"
+  autoconfigure.exclude: org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+
+---
+spring:
+  config.activate.on-profile: postgres
+  datasource:
+    url: ${DB_JDBC_URL:jdbc:postgresql://127.0.0.1:5432/learnhub_dev}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    hikari:
+      schema: lh_payments
+      maximum-pool-size: 3
+      minimum-idle: 0
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  sql.init.mode: never

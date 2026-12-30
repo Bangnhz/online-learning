@@ -1,0 +1,64 @@
+server:
+  address: 127.0.0.1
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: auth-service
+              uri: ${AUTH_SERVICE_URL:http://127.0.0.1:8081}
+              predicates:
+                - Path=/api/auth/**
+            - id: user-service
+              uri: ${USER_SERVICE_URL:http://127.0.0.1:8082}
+              predicates:
+                - Path=/api/users/**
+            - id: course-service
+              uri: ${COURSE_SERVICE_URL:http://127.0.0.1:8083}
+              predicates:
+                - Path=/api/courses/**
+            - id: cart-service
+              uri: ${CART_SERVICE_URL:http://127.0.0.1:8084}
+              predicates:
+                - Path=/api/cart/**,/api/wishlist/**
+            - id: order-service
+              uri: ${ORDER_SERVICE_URL:http://127.0.0.1:8085}
+              predicates:
+                - Path=/api/orders/**
+            - id: payment-service
+              uri: ${PAYMENT_SERVICE_URL:http://127.0.0.1:8086}
+              predicates:
+                - Path=/api/payments/**
+            - id: enrollment-service
+              uri: ${ENROLLMENT_SERVICE_URL:http://127.0.0.1:8087}
+              predicates:
+                - Path=/api/enrollments/**
+            - id: learning-service
+              uri: ${LEARNING_SERVICE_URL:http://127.0.0.1:8088}
+              predicates:
+                - Path=/api/learning/**
+            - id: live-class-service
+              uri: ${LIVE_CLASS_SERVICE_URL:http://127.0.0.1:8089}
+              predicates:
+                - Path=/api/live-classes/**
+            - id: assessment-service
+              uri: ${ASSESSMENT_SERVICE_URL:http://127.0.0.1:8090}
+              predicates:
+                - Path=/api/assessments/**
+            - id: certificate-service
+              uri: ${CERTIFICATE_SERVICE_URL:http://127.0.0.1:8091}
+              predicates:
+                - Path=/api/certificates/**
+            - id: notification-service
+              uri: ${NOTIFICATION_SERVICE_URL:http://127.0.0.1:8092}
+              predicates:
+                - Path=/api/notifications/**
+            - id: analytics-service
+              uri: ${ANALYTICS_SERVICE_URL:http://127.0.0.1:8093}
+              predicates:
+                - Path=/api/analytics/**

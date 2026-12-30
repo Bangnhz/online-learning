@@ -1,0 +1,152 @@
+.dc-area {
+  --dc-accent: #6d28d9;
+  --dc-muted: #55526b;
+  --dc-border: #e5e3ef;
+  padding-block: 26px 74px;
+  min-height: 65vh;
+  color: #191630;
+  overflow-wrap: anywhere;
+}
+.dc-area h1, .dc-info h2, .dc-more h2 { line-height: 1.26; letter-spacing: -.035em }
+.dc-area h1 { font-size: clamp(28px, 3.1vw, 43px); text-wrap: balance }
+.dc-info h2, .dc-more h2 { margin-bottom: 16px; font-size: clamp(21px, 2.2vw, 28px) }
+.dc-path, .dc-link, .dc-empty, .dc-filters, .dc-results, .dc-pagination, .dc-buy-body p,
+.dc-kicker, .dc-rating, .dc-rating span, .dc-info p, .dc-person, .dc-price, .dc-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.dc-path { color: var(--dc-muted); margin-bottom: 25px; font-size: 14px; flex-wrap: wrap; gap: 7px }
+.dc-path svg { width: 15px; height: 15px }
+.dc-path a:hover, .dc-link { color: var(--dc-accent) }
+.dc-link { display: inline-flex; font-weight: 600 }
+.dc-link:hover, .dc-path a:hover { text-decoration: underline; text-underline-offset: 4px }
+.dc-filters { margin: 26px 0 10px; flex-wrap: wrap }
+.dc-filters select, .dc-pagination button {
+  padding: 0 12px;
+  height: 45px;
+  max-width: 100%;
+  border-radius: 9px;
+  border: 1px solid #d0ccdf;
+  background: white;
+  color: inherit;
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+}
+.dc-filters select:last-child { margin-left: auto }
+.dc-results { margin: 22px 0; gap: 22px; font-size: 15px }
+.dc-pagination { justify-content: center; margin-top: 34px; gap: 8px }
+.dc-pagination button { display: grid; place-content: center; width: 45px; padding: 0 }
+.dc-pagination button svg { width: 18px }
+.dc-pagination button[aria-current] { background: var(--dc-accent); color: white; border-color: var(--dc-accent) }
+.dc-pagination button:disabled { opacity: .45; cursor: default }
+.dc-pagination button:enabled:hover, .dc-filters select:hover { border-color: var(--dc-accent) }
+.dc-empty { text-align: center; flex-direction: column; gap: 18px; margin-top: 80px }
+.dc-empty svg { color: var(--dc-accent) }
+.dc-empty p { color: var(--dc-muted) }
+.dc-detail { display: grid; grid-template-columns: minmax(0, 1fr) clamp(355px, 32%, 410px); gap: 38px 48px; align-items: start }
+.dc-intro, .dc-profile { padding: clamp(24px, 3vw, 42px); border-radius: 20px; background: #f5f1ff }
+.dc-intro h1, .dc-profile h1 { margin: 12px 0 16px }
+.dc-intro p, .dc-profile p, .dc-info p, .dc-info blockquote { line-height: 1.74; color: var(--dc-muted) }
+.dc-intro p:last-child { font-size: 15px }
+.dc-kicker { color: #6227c5; font-weight: 600; font-size: 14px; gap: 7px }
+.dc-rating { flex-wrap: wrap; gap: 8px 22px; margin: 19px 0; font-size: 14px }
+.dc-rating span { gap: 6px }
+.dc-intro .dc-rating span:first-child, .dc-info .dc-rating span:first-child { color: #854900; font-weight: 700 }
+.dc-intro .dc-rating span:first-child svg, .dc-info .dc-rating span:first-child svg { color: #d7830c }
+.dc-buy {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  position: sticky;
+  top: 24px;
+  border-radius: 18px;
+  border: 1px solid var(--dc-border);
+  box-shadow: 0 10px 35px #1916300d;
+  overflow: hidden;
+  background: #fff;
+}
+.dc-preview { display: grid; position: relative; justify-items: center; align-items: end; color: white }
+.dc-preview img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover }
+.dc-preview span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: absolute;
+  margin-bottom: 14px;
+  padding: 10px 16px;
+  border-radius: 28px;
+  background: #191630df;
+  font-size: 14px;
+  font-weight: 600;
+}
+.dc-preview:hover span { background: var(--dc-accent) }
+.dc-buy-body { display: grid; gap: 14px; padding: 24px }
+.dc-price { flex-wrap: wrap; margin-bottom: 6px }
+.dc-price b { font-size: 28px; letter-spacing: -.025em }
+.dc-price s { color: var(--dc-muted); font-size: 15px }
+.dc-price strong { background: #e9ddff; color: #6123bd; font-size: 13px; border-radius: 6px; padding: 4px 8px }
+.dc-buy-row { display: grid; grid-template-columns: minmax(0, 1fr) 49px; gap: 10px }
+.dc-buy-row .lh-btn { padding-inline: 8px; font-size: 14px }
+.dc-buy-row button[aria-pressed=true] { background: #f3edff }
+.dc-buy-body h3 { font-size: 17px; margin-top: 12px }
+.dc-buy-body p { font-size: 14px; color: var(--dc-muted); margin: 0 }
+.dc-buy-body p svg, .dc-chapters svg, .dc-info section:first-child svg { width: 18px; height: 18px; flex-shrink: 0 }
+.dc-info section:first-child svg { margin-top: 4px; color: var(--dc-accent) }
+.dc-info section:first-child p { align-items: flex-start; margin-bottom: 8px }
+.dc-info section + section { margin-top: 36px }
+.dc-chapters, .dc-person { border: 1px solid var(--dc-border); border-radius: 13px; overflow: hidden }
+.dc-chapters { margin-top: 16px }
+.dc-chapters details + details { border-top: 1px solid var(--dc-border) }
+.dc-chapters summary { padding: 18px; cursor: pointer; font-weight: 600; line-height: 1.5; background: #faf9fc }
+.dc-chapters summary::marker { color: var(--dc-accent) }
+.dc-chapters details[open] { padding-bottom: 10px }
+.dc-chapters p, .dc-chapters a { font-size: 15px; padding: 10px 20px }
+.dc-chapters summary + * { margin-top: 10px }
+.dc-person { gap: 18px; padding: 20px }
+.dc-person:hover { border-color: var(--dc-accent) }
+.dc-person svg { color: var(--dc-accent); margin-left: auto; flex-shrink: 0 }
+.dc-person p { font-size: 14px; margin-top: 4px }
+.dc-initials { display: grid; place-content: center; border-radius: 50%; width: 56px; height: 56px; flex-shrink: 0; background: #e8dbff; color: #53239f; font-size: 19px; font-weight: 700 }
+.dc-info blockquote { border-left: 3px solid #a57ce8; padding: 4px 0 4px 18px; margin: 12px 0 0 }
+.dc-info cite { display: block; padding-top: 7px; font-size: 14px; font-weight: 600; font-style: normal }
+.dc-more { margin-top: 56px }
+.dc-more h2 { margin-bottom: 24px }
+.dc-profile { gap: 34px }
+.dc-profile .dc-initials { width: 136px; height: 136px; font-size: 44px }
+.dc-profile .dc-rating { margin-bottom: 0 }
+@media(max-width: 1000px) {
+  .dc-detail { gap: 26px; grid-template-columns: minmax(0,1fr) 330px }
+  .dc-buy-body { padding: 20px }
+  .dc-intro { padding: 24px }
+  .dc-filters { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .dc-filters select { width: 100% }
+}
+@media(max-width: 800px) {
+  .dc-detail { display: flex; flex-direction: column; align-items: stretch }
+  .dc-buy { position: static; display: grid; grid-template-columns: minmax(0,1fr) minmax(320px,1fr) }
+  .dc-preview { align-items: center; background: #f7f6fc }
+  .dc-preview span { margin: 0 }
+  .dc-intro { padding: 22px }
+  .dc-profile .dc-initials { width: 85px; height: 85px; font-size: 29px }
+}
+@media(max-width: 660px) {
+  .dc-area { padding-block: 20px 42px }
+  .dc-intro, .dc-profile { padding: 19px }
+  .dc-path { font-size: 13px; margin-bottom: 18px }
+  .dc-profile { flex-direction: column; align-items: flex-start; gap: 18px }
+  .dc-pagination { flex-wrap: wrap }
+  .dc-pagination button { width: 42px; height: 42px }
+  .dc-filters { gap: 8px }
+  .dc-filters select { padding: 0 6px; font-size: 13px }
+  .dc-buy { display: block }
+  .dc-preview { align-items: end }
+  .dc-preview span { margin-bottom: 12px }
+  .dc-detail, .dc-info { font-size: 15px }
+  .dc-buy-body { padding: 16px }
+  .dc-price b { font-size: 24px }
+  .dc-buy-row .lh-btn { font-size: 13px; white-space: normal }
+  .dc-person { gap: 10px; padding: 14px }
+  .dc-more { margin-top: 34px }
+}
